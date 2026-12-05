@@ -7,8 +7,8 @@
 
 ### 运行与验证
 
-需要 Calcit CLI **0.53.0**、caps、Node.js 24、Corepack。运行时
-`@calcit/procs` 同样固定为 **0.53.0**，Quamolit 源码模块固定到正式 **0.0.25**（[tag](https://github.com/Quamolit/quamolit/tree/0.0.25)）。Yarn 使用 `node-modules` linker。
+需要 Calcit CLI **0.60.1**、caps、Node.js 24、Corepack。运行时
+`@calcit/procs` 同样固定为 **0.60.1**，Quamolit 源码模块固定到正式 **0.0.25**（[tag](https://github.com/Quamolit/quamolit/tree/0.0.25)）。Yarn 使用 `node-modules` linker。
 
 ```sh
 corepack enable
