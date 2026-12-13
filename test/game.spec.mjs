@@ -3,9 +3,7 @@ import * as app from "../target/js/app/app.main.mjs";
 import {
   to_js_data as data,
   arrayToList,
-  init_tags,
 } from "../target/js/app/calcit.core.mjs";
-const tags = init_tags(["tiles", "ghosts"]);
 const board = (row) =>
   app.from_levels(arrayToList([...row, ...Array(16 - row.length).fill(0)]), 17);
 
@@ -88,22 +86,18 @@ test("四向合并、一次合并限制、无效移动与棋盘总值", () => {
 test("保留8格/秒、4级/秒、入场缩放、短暂放大与中途接续", () => {
   const game = board([0, 0, 0, 1]);
   const moved = app.move(game, 1, 3);
-  const tile = moved.get(tags.tiles).get(0);
+  const tile = moved.tiles[0];
   expect(app.x_at(tile, 1.125)).toBe(2);
   expect(app.level_at(tile, 1.125)).toBe(1);
   const interrupted = app.move(moved, 1.125, 1);
-  const same = [
-    ...interrupted.get(tags.tiles).toArray(),
-    ...interrupted.get(tags.ghosts).toArray(),
-  ].find((item) => data(item).id === data(tile).id);
+  const same = [...interrupted.tiles, ...interrupted.ghosts].find(
+    (item) => data(item).id === data(tile).id,
+  );
   expect(app.x_at(same, 1.125)).toBe(2);
-  const merged = app
-    .move(board([1, 1]), 1, 3)
-    .get(tags.tiles)
-    .get(0);
+  const merged = app.move(board([1, 1]), 1, 3).tiles[0];
   expect(app.level_at(merged, 1.125)).toBe(1.5);
   expect(app.scale_at(merged, 1 + 0.93 / 4)).toBe(1.1);
-  const fresh = app.initial(17).get(tags.tiles).get(0);
+  const fresh = app.initial(17).tiles[0];
   expect(app.scale_at(fresh, 0.125)).toBe(0.5);
   expect(
     new Set(data(app.initial(17)).tiles.map((item) => `${item.x}:${item.y}`))
