@@ -3,30 +3,25 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:description |) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :feature-policy $ {}
+    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
       :modules $ [] |js-ffi/ |quamolit/
-      :type-slots $ {}
   :files $ {} $ 'app.main
     %{} 'FileEntry
       :defs $ {}
-        'Game $ %{} 'CodeEntry (:doc |)
+        'Game $ %{} 'CodeEntry
           :code $ quote $ defstruct Game (:seed Number) (:next-id Number) (:moves Number) (:event-time Number)
             :tiles $ List app.main/Tile
             :ghosts $ List app.main/Tile
-          :examples $ []
           :schema $ quote StructDef
-        'Slide $ %{} 'CodeEntry (:doc |)
+        'Slide $ %{} 'CodeEntry
           :code $ quote $ defstruct Slide
             :tiles $ List app.main/Tile
             :ghosts $ List app.main/Tile
-          :examples $ []
           :schema $ quote StructDef
-        'Tile $ %{} 'CodeEntry (:doc |)
+        'Tile $ %{} 'CodeEntry
           :code $ quote $ defstruct Tile (:id Number) (:x Number) (:y Number) (:level Number) (:from-x Number) (:from-y Number) (:from-level Number) (:start Number) (:dead? Bool)
-          :examples $ []
           :schema $ quote StructDef
-        'animation-active? $ %{} 'CodeEntry (:doc |)
+        'animation-active? $ %{} 'CodeEntry
           :code $ quote $ defn animation-active? (model time)
             not $ every?
               concat (:tiles model) (:ghosts model)
@@ -40,9 +35,8 @@
                         , 4
                       duration $ if (> travel changing) travel changing
                     >= time $ + (:start tile) duration
-          :examples $ []
           :schema $ quote $ Fn Game Number (-> Bool)
-        'board-nodes $ %{} 'CodeEntry (:doc |)
+        'board-nodes $ %{} 'CodeEntry
           :code $ quote $ defn board-nodes (width height)
             let
                 scale $ clamp
@@ -54,30 +48,26 @@
                     , :clip (scene/ClipSpec :none) :opacity 1
                 backdrop $ rect-node |board-background |board -250 -250 500 500 $ color 29 0.17 0.68 1
               [] root backdrop
-          :examples $ []
           :schema $ quote $ Fn Number Number
             -> $ List scene/SceneNode
-        'board-total $ %{} 'CodeEntry (:doc |)
+        'board-total $ %{} 'CodeEntry
           :code $ quote $ defn board-total (model)
             foldl (:tiles model) 0 $ fn (total tile)
               + total $ pow 2 $ :level tile
-          :examples $ []
           :schema $ quote $ Fn Game (-> Number)
-        'cell-at $ %{} 'CodeEntry (:doc |)
+        'cell-at $ %{} 'CodeEntry
           :code $ quote $ defn cell-at (tiles x y)
             find tiles $ fn (tile)
               and
                 = (:x tile) x
                 = (:y tile) y
-          :examples $ []
           :schema $ quote $ Fn (List Tile) Number Number
             -> $ Option Tile
-        'clamp $ %{} 'CodeEntry (:doc |)
+        'clamp $ %{} 'CodeEntry
           :code $ quote $ defn clamp (value low high)
             if (< value low) low $ if (> value high) high value
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> Number)
-        'collect-line $ %{} 'CodeEntry (:doc |)
+        'collect-line $ %{} 'CodeEntry
           :code $ quote $ defn collect-line (tiles direction line slot collected)
             if (= slot 4) collected $ let
                 position $ coordinate direction line slot
@@ -87,27 +77,24 @@
                   recur tiles direction line (inc slot) collected
                 (:some tile)
                   recur tiles direction line (inc slot) (conj collected tile)
-          :examples $ []
           :schema $ quote $ Fn (List Tile) Number Number Number (List Tile)
             -> $ List Tile
-        'color $ %{} 'CodeEntry (:doc |)
+        'color $ %{} 'CodeEntry
           :code $ quote $ defn color (h s l a)
             let
                 saturation $ clamp s 0 1
                 lightness $ clamp l 0 1
               motion/ColorRgba :r (hsl-channel h saturation lightness 0) :g (hsl-channel h saturation lightness 8) :b (hsl-channel h saturation lightness 4) :a a
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> motion/ColorRgba)
-        'coordinate $ %{} 'CodeEntry (:doc |)
+        'coordinate $ %{} 'CodeEntry
           :code $ quote $ defn coordinate (direction line slot)
             case direction
               0 $ motion/Vec2 :x line :y slot
               1 $ motion/Vec2 :x (- 3 slot) :y line
               2 $ motion/Vec2 :x line :y $ - 3 slot
               3 $ motion/Vec2 :x slot :y line
-          :examples $ []
           :schema $ quote $ Fn Number Number Number (-> motion/Vec2)
-        'draw! $ %{} 'CodeEntry (:doc |)
+        'draw! $ %{} 'CodeEntry
           :code $ quote $ defn draw! (context document width height dpr)
             let
                 root $ scene/SceneNode :id |pixels :key |pixels :parent | :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :group
@@ -123,28 +110,25 @@
               renderer/draw-document! context
                 scene/SceneDocument :nodes $ concat ([] root) children
                 , width height no-image
-          :examples $ []
           :schema $ quote $ Fn js-ffi.canvas-batches/CanvasContextHost scene/SceneDocument Number Number Number (-> Unit) (:features :js-ffi)
-        'exit-at $ %{} 'CodeEntry (:doc |)
+        'exit-at $ %{} 'CodeEntry
           :code $ quote $ defn exit-at (tile time)
             if (:dead? tile)
               step-at 1 0
                 + (:start tile) (travel-duration tile)
                 , 4 time
               , 1
-          :examples $ []
           :schema $ quote $ Fn Tile Number (-> Number)
-        'flatten-nodes $ %{} 'CodeEntry (:doc |)
+        'flatten-nodes $ %{} 'CodeEntry
           :code $ quote $ defn flatten-nodes (lists)
             match (destruct-list lists)
               (:none) ([])
               (:some head tail)
                 concat head $ flatten-nodes tail
-          :examples $ []
           :schema $ quote $ Fn
             List $ List scene/SceneNode
             -> $ List scene/SceneNode
-        'from-levels $ %{} 'CodeEntry (:doc |)
+        'from-levels $ %{} 'CodeEntry
           :code $ quote $ defn from-levels (levels seed)
             assert |invalid-board-levels $ and
               = (.len levels) 16
@@ -160,9 +144,8 @@
                   , level 0
               fn (tile)
                 > (:level tile) 0
-          :examples $ []
           :schema $ quote $ Fn (List Number) Number (-> Game)
-        'game-over? $ %{} 'CodeEntry (:doc |)
+        'game-over? $ %{} 'CodeEntry
           :code $ quote $ defn game-over? (model)
             and
               =
@@ -172,9 +155,8 @@
                 fn (direction)
                   same-board? (:tiles model)
                     :tiles $ slide model (:event-time model) direction
-          :examples $ []
           :schema $ quote $ Fn Game (-> Bool)
-        'hsl-channel $ %{} 'CodeEntry (:doc |)
+        'hsl-channel $ %{} 'CodeEntry
           :code $ quote $ defn hsl-channel (h s l offset)
             let
                 k $ remainder
@@ -187,9 +169,8 @@
                   - 9 k
                 high $ if (> low -1) low -1
               - l $ * a $ if (< high 1) high 1
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number (-> Number)
-        'initial $ %{} 'CodeEntry (:doc |)
+        'initial $ %{} 'CodeEntry
           :code $ quote $ defn initial (seed)
             spawn
               spawn
@@ -199,14 +180,12 @@
                   , seed
                 , 0
               , 0
-          :examples $ []
           :schema $ quote $ Fn Number (-> Game)
-        'level-at $ %{} 'CodeEntry (:doc |)
+        'level-at $ %{} 'CodeEntry
           :code $ quote $ defn level-at (tile time)
             step-at (:from-level tile) (:level tile) (:start tile) 4 time
-          :examples $ []
           :schema $ quote $ Fn Tile Number (-> Number)
-        'levels $ %{} 'CodeEntry (:doc |)
+        'levels $ %{} 'CodeEntry
           :code $ quote $ defn levels (model)
             map (range 16)
               fn (index)
@@ -215,10 +194,9 @@
                     floor $ / index 4
                   (:none) 0
                   (:some tile) (:level tile)
-          :examples $ []
           :schema $ quote $ Fn Game
             -> $ List Number
-        'main! $ %{} 'CodeEntry (:doc |)
+        'main! $ %{} 'CodeEntry
           :code $ quote $ defn main! ()
             assert |invalid-game-initial $ = 2 $ .len
               :tiles $ initial 17
@@ -226,9 +204,8 @@
               .len $ :nodes $ sample (initial 17) 0.125 1000 700
               , 18
             , &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'merge-line $ %{} 'CodeEntry (:doc |)
+        'merge-line $ %{} 'CodeEntry
           :code $ quote $ defn merge-line (tiles direction line slot time result)
             match (destruct-list tiles)
               (:none) result
@@ -251,9 +228,8 @@
                   recur
                     if merge? (rest tail) tail
                     , direction line (inc slot) time combined
-          :examples $ []
           :schema $ quote $ Fn (List Tile) Number Number Number Number Slide (-> Slide)
-        'move $ %{} 'CodeEntry (:doc |)
+        'move $ %{} 'CodeEntry
           :code $ quote $ defn move (model time direction)
             let
                 result $ slide model time direction
@@ -269,37 +245,30 @@
                           > (exit-at tile time) 0
                       :ghosts result
                   , time
-          :examples $ []
           :schema $ quote $ Fn Game Number Number (-> Game)
-        'new-tile $ %{} 'CodeEntry (:doc |)
+        'new-tile $ %{} 'CodeEntry
           :code $ quote $ defn new-tile (id x y level time)
             Tile :id id :x x :y y :level level :from-x x :from-y y :from-level 0 :start time :dead? false
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> Tile)
-        'next-seed $ %{} 'CodeEntry (:doc |)
+        'next-seed $ %{} 'CodeEntry
           :code $ quote $ defn next-seed (seed)
             remainder (* seed 48271) 2147483647
-          :examples $ []
           :schema $ quote $ Fn Number (-> Number)
-        'no-image $ %{} 'CodeEntry (:doc |)
+        'no-image $ %{} 'CodeEntry
           :code $ quote $ defn no-image (id version) (raise |game-has-no-images)
-          :examples $ []
           :schema $ quote $ Fn String Number (-> js-ffi.browser/ImageHost)
-        'rect-node $ %{} 'CodeEntry (:doc |)
+        'rect-node $ %{} 'CodeEntry
           :code $ quote $ defn rect-node (id parent x y width height fill)
             scene/SceneNode :id id :key id :parent parent :bindings ([]) :interaction (scene/SceneInteraction :none) :content $ scene/SceneContent :rect $ scene/RectNode :x x :y y :width width :height height :fill fill
-          :examples $ []
           :schema $ quote $ Fn String String Number Number Number Number motion/ColorRgba (-> scene/SceneNode)
-        'reload! $ %{} 'CodeEntry (:doc |)
+        'reload! $ %{} 'CodeEntry
           :code $ quote $ defn reload! () &unit
-          :examples $ []
           :schema $ quote $ Fn (-> Unit)
-        'remainder $ %{} 'CodeEntry (:doc |)
+        'remainder $ %{} 'CodeEntry
           :code $ quote $ defn remainder (value divisor)
             - value $ * divisor $ floor (/ value divisor)
-          :examples $ []
           :schema $ quote $ Fn Number Number (-> Number)
-        'reset $ %{} 'CodeEntry (:doc |)
+        'reset $ %{} 'CodeEntry
           :code $ quote $ defn reset (model time)
             assert |invalid-game-event $ and (motion/finite-number? time)
               >= time $ :event-time model
@@ -317,9 +286,8 @@
                           :level tile
                           , true time
               spawn (spawn base time) time
-          :examples $ []
           :schema $ quote $ Fn Game Number (-> Game)
-        'retarget $ %{} 'CodeEntry (:doc |)
+        'retarget $ %{} 'CodeEntry
           :code $ quote $ defn retarget (tile position level dead? time)
             struct-with tile
               :x $ :x position
@@ -330,9 +298,8 @@
               :from-x $ x-at tile time
               :from-y $ y-at tile time
               :from-level $ level-at tile time
-          :examples $ []
           :schema $ quote $ Fn Tile motion/Vec2 Number Bool Number (-> Tile)
-        'same-board? $ %{} 'CodeEntry (:doc |)
+        'same-board? $ %{} 'CodeEntry
           :code $ quote $ defn same-board? (before after)
             and
               = (.len before) (.len after)
@@ -346,9 +313,8 @@
                       = (:x tile) (:x other)
                       = (:y tile) (:y other)
                       = (:level tile) (:level other)
-          :examples $ []
           :schema $ quote $ Fn (List Tile) (List Tile) (-> Bool)
-        'sample $ %{} 'CodeEntry (:doc |)
+        'sample $ %{} 'CodeEntry
           :code $ quote $ defn sample (model time width height)
             assert |invalid-game-time $ and (motion/finite-number? time) (>= time 0)
             assert |invalid-game-viewport $ and (motion/finite-number? width) (motion/finite-number? height) (> width 0) (> height 0)
@@ -371,9 +337,8 @@
                 tiles $ flatten-nodes $ map sorted
                   fn (tile) (tile-nodes tile time)
               scene/SceneDocument :nodes $ concat (board-nodes width height) slots tiles
-          :examples $ []
           :schema $ quote $ Fn Game Number Number Number (-> scene/SceneDocument)
-        'scale-at $ %{} 'CodeEntry (:doc |)
+        'scale-at $ %{} 'CodeEntry
           :code $ quote $ defn scale-at (tile time)
             let
                 value $ level-at tile time
@@ -382,9 +347,8 @@
                   and (> decimal 0.92) (< decimal 0.95)
                   , 1.1 1
               * growing $ exit-at tile time
-          :examples $ []
           :schema $ quote $ Fn Tile Number (-> Number)
-        'slide $ %{} 'CodeEntry (:doc |)
+        'slide $ %{} 'CodeEntry
           :code $ quote $ defn slide (model time direction)
             assert |invalid-direction $ and
               = direction $ floor direction
@@ -393,16 +357,14 @@
             assert |invalid-game-event $ and (motion/finite-number? time)
               >= time $ :event-time model
             slide-lines model direction 0 time $ Slide :tiles ([]) :ghosts $ []
-          :examples $ []
           :schema $ quote $ Fn Game Number Number (-> Slide)
-        'slide-lines $ %{} 'CodeEntry (:doc |)
+        'slide-lines $ %{} 'CodeEntry
           :code $ quote $ defn slide-lines (model direction line time result)
             if (= line 4) result $ let
                 tiles $ collect-line (:tiles model) direction line 0 $ slice (:tiles model) 0 (Some 0)
               recur model direction (inc line) time $ merge-line tiles direction line 0 time result
-          :examples $ []
           :schema $ quote $ Fn Game Number Number Number Slide (-> Slide)
-        'spawn $ %{} 'CodeEntry (:doc |)
+        'spawn $ %{} 'CodeEntry
           :code $ quote $ defn spawn (model time)
             let
                 vacancies $ filter (range 16)
@@ -422,31 +384,27 @@
                 struct-with model (:seed seed)
                   :next-id $ inc $ :next-id model
                   :tiles $ conj (:tiles model) tile
-          :examples $ []
           :schema $ quote $ Fn Game Number (-> Game)
-        'step-at $ %{} 'CodeEntry (:doc |)
+        'step-at $ %{} 'CodeEntry
           :code $ quote $ defn step-at (from target start speed time)
             let
                 distance $ * speed $ if (< time start) 0 (- time start)
               if (> target from)
                 clamp (+ from distance) from target
                 clamp (- from distance) target from
-          :examples $ []
           :schema $ quote $ Fn Number Number Number Number Number (-> Number)
-        'tile-color $ %{} 'CodeEntry (:doc |)
+        'tile-color $ %{} 'CodeEntry
           :code $ quote $ defn tile-color (value)
             color
               + 30 $ * (- value 1) (/ -22 5)
               + 0.6 $ * (- value 1) 0.04
               + 0.94 $ * (- value 1) -0.044
               , 1
-          :examples $ []
           :schema $ quote $ Fn Number (-> motion/ColorRgba)
-        'tile-level $ %{} 'CodeEntry (:doc |)
+        'tile-level $ %{} 'CodeEntry
           :code $ quote $ defn tile-level (tile) (:level tile)
-          :examples $ []
           :schema $ quote $ Fn Tile (-> Number)
-        'tile-nodes $ %{} 'CodeEntry (:doc |)
+        'tile-nodes $ %{} 'CodeEntry
           :code $ quote $ defn tile-nodes (tile time)
             let
                 id $ str |tile- $ :id tile
@@ -472,10 +430,9 @@
                       if (> value 2) (color 0 0 1 1) (color 0 0 0.5 1)
                       , :font $ scene/FontSpec :family | :fallback (scene/FontFallback :monospace) :version 0
               [] root background text
-          :examples $ []
           :schema $ quote $ Fn Tile Number
             -> $ List scene/SceneNode
-        'travel-duration $ %{} 'CodeEntry (:doc |)
+        'travel-duration $ %{} 'CodeEntry
           :code $ quote $ defn travel-duration (tile)
             let
                 x $ abs $ - (:from-x tile) (:x tile)
@@ -483,18 +440,14 @@
               /
                 if (> x y) x y
                 , 8
-          :examples $ []
           :schema $ quote $ Fn Tile (-> Number)
-        'x-at $ %{} 'CodeEntry (:doc |)
+        'x-at $ %{} 'CodeEntry
           :code $ quote $ defn x-at (tile time)
             step-at (:from-x tile) (:x tile) (:start tile) 8 time
-          :examples $ []
           :schema $ quote $ Fn Tile Number (-> Number)
-        'y-at $ %{} 'CodeEntry (:doc |)
+        'y-at $ %{} 'CodeEntry
           :code $ quote $ defn y-at (tile time)
             step-at (:from-y tile) (:y tile) (:start tile) 8 time
-          :examples $ []
           :schema $ quote $ Fn Tile Number (-> Number)
-      :ns $ %{} 'NsEntry (:doc |)
-        :code $ quote $ ns app.main
-          :require (quamolit.motion :as motion) (quamolit.scene-ir :as scene) (quamolit.canvas-scene :as renderer)
+      :ns $ %{} 'NsEntry $ :code
+        quote $ ns app.main $ :require (quamolit.motion :as motion) (quamolit.scene-ir :as scene) (quamolit.canvas-scene :as renderer)
